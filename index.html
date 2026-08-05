@@ -18,6 +18,94 @@
     />
     <!-- Standalone CSS File -->
     <link rel="stylesheet" href="style.css" />
+    <style>
+      /* Full Mobile & Small-Screen Responsiveness Safeguards */
+      img {
+        max-width: 100%;
+        height: auto;
+      }
+      .mobile-menu-toggle {
+        display: none;
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 26px;
+        color: inherit;
+        padding: 4px;
+        z-index: 1001;
+      }
+      .mobile-dropdown-drawer {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #ffffff;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        padding: 24px 20px;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        flex-direction: column;
+        gap: 16px;
+        z-index: 1000;
+      }
+      .mobile-dropdown-drawer.active {
+        display: flex;
+      }
+      .mobile-dropdown-drawer .nav-links-mobile {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        font-size: 16px;
+        font-weight: 600;
+      }
+      .mobile-dropdown-drawer .mobile-actions-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding-top: 14px;
+        border-top: 1px solid rgba(0, 0, 0, 0.08);
+      }
+      @media (max-width: 900px) {
+        .nav-links,
+        .nav-actions {
+          display: none !important;
+        }
+        .mobile-menu-toggle {
+          display: block !important;
+        }
+        .navbar .nav-container {
+          justify-content: space-between;
+        }
+        .hero-container,
+        .clinic-overview-container,
+        .about-container,
+        .contact-container,
+        .footer-grid,
+        .treatments-grid {
+          grid-template-columns: 1fr !important;
+          gap: 30px !important;
+        }
+        .treatments-grid {
+          display: grid;
+          grid-template-columns: 1fr !important;
+        }
+        .hero-content {
+          text-align: center;
+          padding: 20px 0;
+        }
+        .hero-actions {
+          justify-content: center;
+          display: flex;
+          flex-wrap: wrap;
+        }
+        .floating-aesthetic-divider {
+          display: none;
+        }
+        .comparison-card {
+          flex-direction: column;
+        }
+      }
+    </style>
   </head>
   <body>
     <!-- Header / Navigation -->
@@ -92,6 +180,34 @@
           <a href="#contact" class="btn btn-primary nav-btn"
             >Book Consultation</a
           >
+        </div>
+
+        <!-- Mobile Menu Hamburger Toggle Button -->
+        <button
+          class="mobile-menu-toggle"
+          id="mobileMenuToggle"
+          aria-label="Toggle mobile menu"
+        >
+          ☰
+        </button>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div class="mobile-dropdown-drawer" id="mobileDropdownDrawer">
+          <div class="nav-links-mobile">
+            <a href="#hero" class="mobile-nav-link">Welcome</a>
+            <a href="#services" class="mobile-nav-link">Treatments</a>
+            <a href="#about" class="mobile-nav-link">Our Team</a>
+            <a href="#gallery" class="mobile-nav-link">Smile Gallery</a>
+            <a href="#contact" class="mobile-nav-link">Contact</a>
+          </div>
+          <div class="mobile-actions-stack">
+            <a
+              href="#contact"
+              class="btn btn-primary nav-btn mobile-nav-link"
+              style="text-align: center"
+              >Book Consultation</a
+            >
+          </div>
         </div>
       </div>
     </header>
@@ -654,7 +770,7 @@
       </div>
     </footer>
 
-    <!-- JavaScript for Slider, Navbar Scroll Effect & Entrance Animations -->
+    <!-- JavaScript for Slider, Navbar Scroll Effect, Entrance Animations & Mobile Menu Toggle -->
     <script>
       // Navbar Shrink & Hide Social Links on Scroll
       const navbar = document.getElementById("navbar");
@@ -665,6 +781,29 @@
         } else {
           navbar.classList.remove("scrolled");
         }
+      });
+
+      // Mobile Menu Drawer Logic
+      const mobileMenuToggle = document.getElementById("mobileMenuToggle");
+      const mobileDropdownDrawer = document.getElementById(
+        "mobileDropdownDrawer",
+      );
+      const mobileNavLinks = document.querySelectorAll(".mobile-nav-link");
+
+      mobileMenuToggle.addEventListener("click", () => {
+        mobileDropdownDrawer.classList.toggle("active");
+        mobileMenuToggle.textContent = mobileDropdownDrawer.classList.contains(
+          "active",
+        )
+          ? "✕"
+          : "☰";
+      });
+
+      mobileNavLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileDropdownDrawer.classList.remove("active");
+          mobileMenuToggle.textContent = "☰";
+        });
       });
 
       // Gallery Slider Logic
