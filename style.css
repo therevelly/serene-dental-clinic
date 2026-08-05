@@ -1055,3 +1055,11 @@ img {
   opacity: 1;
   transform: translate(0, 0) scale(1);
 }
+
+@media (max-width: 600px) {
+  .hero {
+    min-height: 100vh;
+    margin-top: -110px;
+    padding: 140px 0 120px;
+  }
+}
