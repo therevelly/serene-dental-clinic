@@ -43,6 +43,7 @@ body {
   color: var(--text-charcoal);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 a {
@@ -267,7 +268,7 @@ img {
   min-height: 130vh;
   display: flex;
   align-items: center;
-  margin-top: -115px;
+  margin-top: -125px;
   padding: 180px 0 300px;
   background:
     linear-gradient(rgba(38, 50, 56, 0.45), rgba(38, 50, 56, 0.65)),
