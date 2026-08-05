@@ -1056,10 +1056,51 @@ img {
   transform: translate(0, 0) scale(1);
 }
 
+/* ================================
+   MOBILE HORIZONTAL OVERFLOW FIX
+   ================================ */
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
 @media (max-width: 600px) {
+  .aesthetic-text-right {
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .aesthetic-text-right span {
+    font-size: 1.8rem;
+    margin-right: -30px;
+    white-space: nowrap;
+  }
+
+  .contact-bg-tooth {
+    width: 280px;
+    right: -120px;
+    opacity: 0.04;
+  }
+
   .hero {
-    min-height: 100vh;
-    margin-top: -110px;
-    padding: 140px 0 120px;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
   }
 }
