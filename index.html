@@ -233,14 +233,6 @@
       </div>
     </section>
 
-    <!-- Right-Aligned Floating Aesthetic Divider Text -->
-    <div class="floating-aesthetic-divider">
-      <div class="container">
-        <div class="aesthetic-text-right">
-          <span>YOUR SMILE IS OUR ULTIMATE PRIORITY</span>
-        </div>
-      </div>
-    </div>
     <!-- About the Clinic Section -->
     <section class="clinic-overview-section">
       <div class="container clinic-overview-container">
@@ -462,7 +454,14 @@
         </div>
       </div>
     </section>
-
+    <!-- Right-Aligned Floating Aesthetic Divider Text -->
+    <div class="floating-aesthetic-divider">
+      <div class="container">
+        <div class="aesthetic-text-right">
+          <span>YOUR SMILE IS OUR ULTIMATE PRIORITY</span>
+        </div>
+      </div>
+    </div>
     <!-- Smile Gallery Section -->
     <section id="gallery" class="gallery-section">
       <div class="container">
@@ -859,6 +858,38 @@
       document.querySelectorAll(".reveal-on-scroll").forEach((element) => {
         observer.observe(element);
       });
+
+            document.querySelectorAll(".reveal-on-scroll").forEach((element) => {
+        observer.observe(element);
+      });
+
+
+      // ==========================================
+      // Floating Divider Text Reveal Animation
+      // ==========================================
+      const aestheticDivider = document.querySelector(
+        ".aesthetic-text-right"
+      );
+
+      const aestheticObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              aestheticObserver.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.5,
+        }
+      );
+
+      if (aestheticDivider) {
+        aestheticObserver.observe(aestheticDivider);
+      }
+
+    </script>
     </script>
   </body>
 </html>
