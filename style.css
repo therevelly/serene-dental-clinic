@@ -35,6 +35,9 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
+  touch-action: pan-y;
 }
 
 body {
@@ -44,6 +47,9 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  overscroll-behavior-x: none;
+  touch-action: pan-y;
+  position: relative;
 }
 
 a {
@@ -328,7 +334,7 @@ img {
 
 .aesthetic-text-right {
   display: flex;
-  justify-content: flex-end;
+  justify-content: center;
   transform: translateY(-50%);
   pointer-events: none;
   width: 100%;
@@ -336,17 +342,36 @@ img {
 
 .aesthetic-text-right span {
   font-family: "Playfair Display", "Didot", Georgia, serif;
-  font-size: clamp(1rem, 4vw, 4rem);
+  font-size: clamp(1.2rem, 4vw, 3rem);
   font-weight: 100;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   white-space: nowrap;
   background: transparent;
   border: none;
-  margin-right: -80px;
+
   color: #9bbbd1;
   -webkit-text-stroke: 1.2px #9bbbd1;
   text-shadow: 2px 2px 15px rgba(0, 0, 0, 0.08);
+  opacity: 0.9;
+}
+/* Floating divider entrance animation */
+.aesthetic-text-right {
+  overflow: hidden;
+}
+
+.aesthetic-text-right span {
+  display: block;
+  transform: translateX(120%);
+  opacity: 0;
+  transition:
+    transform 1.4s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 1.2s ease;
+  will-change: transform, opacity;
+}
+
+.aesthetic-text-right.is-visible span {
+  transform: translateX(0);
   opacity: 0.9;
 }
 
